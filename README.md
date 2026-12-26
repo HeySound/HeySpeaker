@@ -1,8 +1,8 @@
 <p align="center"><img src="images/HeySpeaker.png" alt="HeySpeaker" width="104"></p>
 <h1 align="center">HeySpeaker</h1>
 <p align="center">专为 Hi-Fi 发烧友打造的原生 macOS 音箱管理工具，支持查看音频传输协议、采样率、位深及 USB-C 线材规格。</p>
-<p align="center"><strong><a href="https://github.com/HeySound/HeySpeaker/releases/download/v0.2/HeySpeaker-arm64.dmg">下载 HeySpeaker 0.2</a></strong> · Apple Silicon · macOS 26+</p>
-<p align="center"><a href="README_EN.md">English</a> · <a href="https://github.com/HeySound/HeySpeaker/releases/tag/v0.2">更新说明</a> · <a href="https://github.com/HeySound/HeySpeaker/releases/tag/v0.1-beta.1">0.1 Beta 1 归档</a></p>
+<p align="center"><strong><a href="https://github.com/HeySound/HeySpeaker/releases/download/v0.3/HeySpeaker-arm64.dmg">下载 HeySpeaker 0.3</a></strong> · Apple Silicon · macOS 26+</p>
+<p align="center"><a href="README_EN.md">English</a> · <a href="https://github.com/HeySound/HeySpeaker/releases/tag/v0.3">更新说明</a> · <a href="https://github.com/HeySound/HeySpeaker/releases/tag/v0.2">0.2 归档</a> · <a href="https://github.com/HeySound/HeySpeaker/releases/tag/v0.1-beta.1">0.1 Beta 1 归档</a></p>
 
 <p align="center">
   <img src="images/zh-home.png" width="330" align="top" alt="菜单栏中的输出设备和音箱控制">
@@ -11,11 +11,19 @@
 
 ## 开始使用
 
-退出旧版，打开 DMG，将 **HeySpeaker** 拖到「应用程序」。打开后，点击菜单栏的音箱图标。0.2 沿用 0.1 Beta 1 的本机偏好，可与 [HeyBuds](https://github.com/abaichuan1017/HeyBuds) 同时运行。安装包使用本地签名，未经 Apple 公证，首次打开可能被拦截。[Apple 说明](https://support.apple.com/zh-cn/102445)
+退出旧版，打开 DMG，将 **HeySpeaker** 拖到「应用程序」。打开后，点击菜单栏的音箱图标。0.3 沿用 0.2 和 0.1 Beta 1 的本机偏好，可与 [HeyBuds](https://github.com/abaichuan1017/HeyBuds) 同时运行。安装包使用本地签名，未经 Apple 公证，首次打开可能被拦截。[Apple 说明](https://support.apple.com/zh-cn/102445)
 
 - **切换输出**　在「Mac 声音输出」中点选设备。驱动支持时，可直接调音量或静音。
 - **设置提醒**　用图钉将其他输出标为音箱，接收连接、断开和音量提醒。右上角「…」可分别开关提醒。
 - **查看链路**　在首页打开「音频链路」查看 Mac 默认输出。要对照音箱实际选择的输入，先在「音箱控制」连接设备，再从控制页进入「音频链路」。
+
+## 适配与反馈
+
+1. 在首页打开「适配与反馈」，下载 [HeySound Helper 1.0](https://github.com/abaichuan1017/HeyBuds/releases/download/v2.0/HeySoundHelper-arm64.dmg)。退出 HeySpeaker 和手机控制应用，在助手里选择音箱。
+2. 分别测试蓝牙音频输出和音箱控制。切换输入源可能中断播放。保存结果后，重新打开 HeySpeaker，在「适配与反馈」中选择一条记录，查看连接、音量、灯光或输入源的验证结果。记录只反映当次测试。
+3. 可仅保留本机记录，或展开 JSON 核对内容。点击「私下发送」后，报告经 Cloudflare 写入维护者的 GitHub 私有仓库，无需登录。HeySpeaker 不自动发送，失败后仍可重试或导出。
+
+报告只含标准型号或通用蓝牙音箱类别、软件版本和验证结果，不含设备昵称、蓝牙地址、序列号、时间、日志或器材备注。还可导出 JSON、创建邮件草稿，或确认后将预览带到 GitHub 草稿。提交公开 Issue 后，所有人都可阅读。没有适配记录时也能[新建空白 Issue](https://github.com/HeySound/HeySpeaker/issues/new)。
 
 ## 怎么看音频链路
 

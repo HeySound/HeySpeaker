@@ -1,10 +1,11 @@
 import SwiftUI
 
 enum Page: CaseIterable {
-    case home, edifier, lumina, audioPath
+    case home, edifier, lumina, audioPath, feedback
     var title: String {
         switch self {
         case .home: "HeySpeaker"
+        case .feedback: tr("适配与反馈", "Setup & feedback")
         case .audioPath: tr("音频链路", "Audio Path")
         case .edifier: "EDIFIER M60 / M90"
         case .lumina: "Klipsch ProMedia Lumina 2.1"
@@ -13,7 +14,7 @@ enum Page: CaseIterable {
 }
 
 @MainActor final class SpeakerSession: ObservableObject {
-    let history: [SpeakerRecord]
+    let feedback: SpeakerFeedback
     let audio: AudioModel
     let path: AudioPathModel
     private(set) var pathOrigin: Page = .home
@@ -48,9 +49,11 @@ enum Page: CaseIterable {
         }
     }
 
-    init(demo: Bool = false, demoName: String? = nil) {
+    init(demo: Bool = false, demoName: String? = nil, demoRecords: [SpeakerRecord] = []) {
         let settings: UserDefaults? = demo ? nil : .standard
-        history = demo ? [] : SpeakerRecord.history()
+        feedback = demo
+            ? SpeakerFeedback(history: demoRecords, send: { _ in throw FeedbackService.Problem.declined })
+            : SpeakerFeedback()
         preferences = settings
         connections = settings?.object(forKey: "connectionAlerts") as? Bool ?? true
         levels = settings?.object(forKey: "volumeAlerts") as? Bool ?? true
@@ -132,7 +135,8 @@ struct SpeakerPanel: View {
                 }.buttonStyle(.plain).disabled(audio.current == nil)
                 outputs
                 hardware
-                setupHistory
+                link(.feedback, icon: "checklist", detail: tr("HeySound Helper · 适配记录", "HeySound Helper · Setup history"))
+                    .speakerCard()
             } else {
                 HStack(spacing: 10) {
                     Button { session.page = session.page == .audioPath ? session.pathOrigin : .home } label: {
@@ -142,6 +146,8 @@ struct SpeakerPanel: View {
                 }
                 if session.page == .audioPath {
                     AudioPathView(session: session, audio: audio, path: session.path)
+                } else if session.page == .feedback {
+                    SpeakerFeedbackView(feedback: session.feedback)
                 } else {
                     Group {
                         if session.page == .edifier {
@@ -256,36 +262,6 @@ struct SpeakerPanel: View {
                     .help(speaker ? tr("取消音箱标记", "Unmark as speaker") :
                             tr("标记为音箱并启用提醒", "Mark as speaker for alerts"))
             }
-        }
-    }
-
-    @ViewBuilder private var setupHistory: some View {
-        if !session.history.isEmpty {
-            DisclosureGroup(tr("HeySound Helper 适配记录", "HeySound Helper history")) {
-                VStack(alignment: .leading, spacing: 8) {
-                    ForEach(session.history.indices, id: \.self) { index in
-                        let record = session.history[index]
-                        Text(record.model == .audio ? tr("蓝牙音频输出", "Bluetooth output") : record.model.rawValue)
-                            .fontWeight(.medium)
-                        Text(record.checked.formatted(date: .abbreviated, time: .shortened))
-                            .foregroundStyle(.secondary)
-                        ForEach(["connection"] + record.model.features, id: \.self) { key in
-                            if let result = record.results[key] {
-                                HStack {
-                                    Text(["connection": tr("连接", "Connection"), "volume": tr("音量", "Volume"),
-                                          "lighting": tr("灯光", "Lighting"), "input": tr("输入源", "Input")][key] ?? key)
-                                    Spacer()
-                                    Text(["passed": tr("通过", "Passed"), "skipped": tr("已跳过", "Skipped"),
-                                          "failed": tr("未通过", "Failed"), "stopped": tr("已停止", "Stopped"),
-                                          "restoreFailed": tr("恢复未确认，请检查音箱", "Check restoration")][result] ?? result)
-                                        .foregroundStyle(result == "restoreFailed" ? Color.orange : Color.secondary)
-                                }
-                            }
-                        }
-                        Divider()
-                    }
-                }.font(.caption)
-            }.speakerCard()
         }
     }
 

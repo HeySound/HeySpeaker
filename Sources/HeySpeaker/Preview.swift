@@ -25,6 +25,15 @@ import SwiftUI
         try save(panel.content, String(describing: page))
         try save(panel.content, "\(page)-dark", dark: true)
     }
+    let fixture = SpeakerSession(demo: true, demoRecords: [
+        SpeakerRecord(model: .lumina, results: ["connection":"passed", "lighting":"skipped", "input":"restoreFailed"],
+                      checked: Date(timeIntervalSince1970: 1740384000)),
+        SpeakerRecord(model: .audio, results: ["connection":"stopped"], checked: Date(timeIntervalSince1970: 1740380000))
+    ])
+    fixture.page = .feedback
+    let preview = SpeakerPanel(session: fixture, audio: fixture.audio)
+    try save(preview.content, "report")
+    try save(preview.content, "report-dark", dark: true)
     for source in [Page.edifier, .lumina] {
         let session = SpeakerSession(demo: true, demoName: source == .edifier ? "EDIFIER M60" : nil)
         session.page = source

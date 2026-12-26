@@ -11,7 +11,7 @@
 
 ## 开始使用
 
-退出旧版，打开 DMG，将 **HeySpeaker** 拖到「应用程序」。打开后，点击菜单栏的音箱图标。0.3 沿用 0.2 和 0.1 Beta 1 的本机偏好，可与 [HeyBuds](https://github.com/abaichuan1017/HeyBuds) 同时运行。安装包使用本地签名，未经 Apple 公证，首次打开可能被拦截。[Apple 说明](https://support.apple.com/zh-cn/102445)
+退出旧版，打开 DMG，将 **HeySpeaker** 拖到「应用程序」。打开后，点击菜单栏的音箱图标。0.3 沿用 0.2 和 0.1 Beta 1 的本机偏好，可与 [HeyBuds](https://github.com/HeySound/HeyBuds) 同时运行。安装包使用本地签名，未经 Apple 公证，首次打开可能被拦截。[Apple 说明](https://support.apple.com/zh-cn/102445)
 
 - **切换输出**　在「Mac 声音输出」中点选设备。驱动支持时，可直接调音量或静音。
 - **设置提醒**　用图钉将其他输出标为音箱，接收连接、断开和音量提醒。右上角「…」可分别开关提醒。
@@ -19,7 +19,7 @@
 
 ## 适配与反馈
 
-1. 在首页打开「适配与反馈」，下载 [HeySound Helper 1.0](https://github.com/abaichuan1017/HeyBuds/releases/download/v2.0/HeySoundHelper-arm64.dmg)。退出 HeySpeaker 和手机控制应用，在助手里选择音箱。
+1. 在首页打开「适配与反馈」，下载 [HeySound Helper 1.0](https://github.com/HeySound/HeyBuds/releases/download/v2.0/HeySoundHelper-arm64.dmg)。退出 HeySpeaker 和手机控制应用，在助手里选择音箱。
 2. 分别测试蓝牙音频输出和音箱控制。切换输入源可能中断播放。保存结果后，重新打开 HeySpeaker，在「适配与反馈」中选择一条记录，查看连接、音量、灯光或输入源的验证结果。记录只反映当次测试。
 3. 可仅保留本机记录，或展开 JSON 核对内容。点击「私下发送」后，报告经 Cloudflare 写入维护者的 GitHub 私有仓库，无需登录。HeySpeaker 不自动发送，失败后仍可重试或导出。
 

@@ -20,7 +20,7 @@ struct FeedbackTests {
         #expect(object["helper"] as? String == "1.0")
         #expect(object["model"] as? String == "EDIFIER M60")
         #expect(object["results"] as? [String:String] == m60.results)
-        #expect(SpeakerReport.helperURL.absoluteString == "https://github.com/abaichuan1017/HeyBuds/releases/download/v2.0/HeySoundHelper-arm64.dmg")
+        #expect(SpeakerReport.helperURL.absoluteString == "https://github.com/HeySound/HeyBuds/releases/download/v2.0/HeySoundHelper-arm64.dmg")
         let request = try FeedbackService.request(report)
         #expect(request.url?.absoluteString == "https://heysound-feedback.heysound.workers.dev/v1/feedback")
         #expect(request.httpMethod == "POST")

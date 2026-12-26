@@ -25,7 +25,7 @@ struct SpeakerReport: Encodable, Equatable, Sendable {
         return try encoder.encode(self)
     }
 
-    static let helperURL = URL(string: "https://github.com/abaichuan1017/HeyBuds/releases/download/v2.0/HeySoundHelper-arm64.dmg")!
+    static let helperURL = URL(string: "https://github.com/HeySound/HeyBuds/releases/download/v2.0/HeySoundHelper-arm64.dmg")!
     static let newIssue = URL(string: "https://github.com/HeySound/HeySpeaker/issues/new")!
 
     func draft(publicIssue: Bool) throws -> URL {

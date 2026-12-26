@@ -1,43 +1,61 @@
-<p align="center"><img src="Speaker/images/HeySpeaker.png" alt="HeySpeaker" width="112"></p>
+<p align="center"><img src="images/HeySpeaker.png" alt="HeySpeaker" width="104"></p>
 <h1 align="center">HeySpeaker</h1>
-<p align="center">Choose a Mac output, adjust volume and control speaker inputs and lighting from the menu bar.</p>
-<p align="center"><strong><a href="https://github.com/abaichuan1017/HeyBuds/releases/download/heyspeaker-v0.1-beta.1/HeySpeaker-arm64.dmg">Download HeySpeaker 0.1 Beta 1</a></strong> · Apple silicon · macOS 26 or later</p>
-<p align="center"><a href="README.md">简体中文</a> · <a href="https://github.com/abaichuan1017/HeyBuds/releases/tag/heyspeaker-v0.1-beta.1">Release notes</a> · <a href="https://github.com/abaichuan1017/HeyBuds/tree/main">HeyBuds for earbuds</a></p>
+<p align="center">Native macOS speaker manager for Hi-Fi enthusiasts. Explore audio protocols, sample rates, bit depth and USB-C cable specifications.</p>
+<p align="center"><strong><a href="https://github.com/HeySound/HeySpeaker/releases/download/v0.2/HeySpeaker-arm64.dmg">Download HeySpeaker 0.2</a></strong> · Apple Silicon · macOS 26+</p>
+<p align="center"><a href="README.md">简体中文</a> · <a href="https://github.com/HeySound/HeySpeaker/releases/tag/v0.2">Release notes</a> · <a href="https://github.com/HeySound/HeySpeaker/releases/tag/v0.1-beta.1">0.1 Beta 1 archive</a></p>
 
 <p align="center">
-<img src="Speaker/images/en-home.png" width="340" alt="Mac audio outputs and speaker controls">
-<img src="Speaker/images/en-alerts.png" width="340" alt="Speaker icons, connection and volume alerts">
+  <img src="images/en-home.png" width="330" align="top" alt="Mac audio outputs and speaker controls">
+  <img src="images/en-audioPath-dark.png" width="330" align="top" alt="Audio Path with USB format and cable e-marker">
 </p>
 
 ## Getting started
 
-Open the DMG, drag **HeySpeaker** into Applications and launch it. Click the speaker icon in the menu bar. It can run alongside HeyBuds with separate preferences. This beta is ad hoc signed and has no Apple notarization, so macOS may block the first launch. [Apple guidance](https://support.apple.com/en-us/102445)
+Quit any older copy, open the DMG and drag **HeySpeaker** into Applications. Launch it and click the speaker icon in the menu bar. Version 0.2 keeps the local preferences from 0.1 Beta 1 and can run alongside [HeyBuds](https://github.com/abaichuan1017/HeyBuds). The app is ad hoc signed and has not been notarized by Apple. macOS may block the first launch. [Apple guidance](https://support.apple.com/en-us/102445)
 
-- **Mac audio output** lists available system outputs. Connect the speaker in macOS, then click its name to make it the default output. Volume and mute depend on the audio driver. Use the physical controls on fixed-level outputs.
-- Connection and volume alerts apply to speakers identified by macOS and other outputs you pin. Use the top-right menu to turn either type of alert off.
-- **Speaker controls** changes the speaker’s own input. Choose a model, click **Find speaker**, allow Bluetooth access and select the device. Control requires Bluetooth Low Energy even during USB or AUX playback. Switching may interrupt playback. Keep the panel open until the readback arrives.
+- **Switch outputs.** Choose a device under Mac audio outputs. Adjust volume and mute where the driver supports them.
+- **Choose alerts.** Pin additional outputs as speakers to receive connection, disconnection and volume alerts. Use the “…” menu to customize them.
+- **Inspect the signal path.** Open Audio Path from the main panel to see your Mac’s default output. To compare this with the input on a speaker, connect through Speaker controls and open Audio Path there.
 
-## Experimental hardware controls
+## Reading Audio Path
 
-| Model | Inputs | Lighting |
-|---|---|---|
-| [EDIFIER M60](Speaker/EDIFIER.md) | Bluetooth, USB, AUX | Smart backlight timer and sensitivity, no RGB |
-| [EDIFIER M90](Speaker/EDIFIER.md) | Bluetooth, USB, HDMI, optical, AUX | Unavailable |
-| [Klipsch ProMedia Lumina 2.1](Speaker/LUMINA.md) | Bluetooth, analog, PC (USB-C), USB | Static, breathe, rainbow, aurora, music and off. Six colors for static and breathe. |
+| Section | Available details |
+| --- | --- |
+| Mac output | Protocol, sample rate, bit depth, channels, supported driver formats, buffering and device-reported latency |
+| Speaker report | Input, firmware and BLE control signal on supported speakers. Some EDIFIER firmware also reports decoder flags and LDAC preferences |
+| Mac port cables | Cable type, rated speed, current and possible models when macOS exposes a USB-C e-marker. Keep cable and gear notes for each output |
+
+For example, **PCM · 24 bit · 96 kHz** describes the format reported by the driver. It cannot establish lossless playback, the Bluetooth codec or the actual wireless bitrate. A cable’s speed rating describes data capacity. With a dock, your Mac may only see the upstream cable. [Measurement guide and limitations](AUDIO_PATH.md)
+
+## Experimental speaker controls
+
+Choose your model, click **Find speaker**, allow Bluetooth access and select a device. Control requires Bluetooth even when playing over USB or AUX. Changing inputs may interrupt playback. Keep the panel open until it reads back the setting.
+
+| Model | Speaker inputs | Lighting |
+| --- | --- | --- |
+| [EDIFIER M60](EDIFIER.md) | Bluetooth, USB, AUX | Smart backlight timer and sensitivity |
+| [EDIFIER M90](EDIFIER.md) | Bluetooth, USB, HDMI, optical, AUX | Unavailable |
+| [Klipsch ProMedia Lumina 2.1](LUMINA.md) | Bluetooth, analog, PC (USB-C), USB | Static, breathing, rainbow, aurora, music and off |
 
 <p align="center">
-<img src="Speaker/images/en-edifier.png" width="340" alt="M60 backlight controls">
-<img src="Speaker/images/en-lumina-dark.png" width="340" alt="Lumina lighting and color">
+  <img src="images/en-edifier.png" width="330" align="top" alt="EDIFIER M60 input and backlight">
+  <img src="images/en-lumina-dark.png" width="330" align="top" alt="Klipsch Lumina lighting">
 </p>
 
-Images use simulated devices. These independent implementations use published community observations. They have been tested with simulated replies only. EDIFIER input changes are queried again after about three seconds. Lumina requires model 1073451 and firmware 1.0.1. Close its phone app first. Readback may lag, so check the speaker itself.
+Screenshots use simulated devices. Speaker protocols and USB-C cable identification have been tested with simulated data and await hardware verification. Lumina requires model 1073451 and firmware 1.0.1. Quit the phone controller first and refresh if readings lag.
 
-Scans are brief and start on request. Leaving the controls ends the Bluetooth control session. Music effects run on the speaker. HeySpeaker does not capture the screen, analyze audio, upload data or use the HeyBuds update feed.
+Scanning starts on request. Returning home or closing the panel ends the control connection. HeySpeaker does not record audio or capture your screen. Gear notes stay on your Mac.
 
 ## Development and feedback
 
-[Build and test](Speaker/README.md) · [Report an issue](https://github.com/abaichuan1017/HeyBuds/issues)
+Run these commands at the repository root on Apple silicon with Swift 6.4, the macOS 27 SDK and Python 3. No HeyBuds checkout is required.
 
-Licensed under [GPL-3.0-or-later](LICENSE). Thanks to [kralonur](Speaker/EDIFIER.md) and [idlivada](Speaker/LUMINA.md) for their protocol observations. [HeyBuds acknowledgements](THIRD_PARTY_NOTICES.md)
+```sh
+swift test --no-parallel
+bash build.sh
+python3 tools/check.py dist/HeySpeaker-arm64.dmg
+```
 
-HeySpeaker and HeyBuds are independent community projects, unaffiliated with the listed brands.
+[Report an issue](https://github.com/HeySound/HeySpeaker/issues) · [GPL-3.0-or-later](LICENSE) · [WhatCable data license](WhatCable-LICENSE.txt)
+
+Thanks to [WhatCable and usb-e-marker](AUDIO_PATH.md), [kralonur](EDIFIER.md) and [idlivada](LUMINA.md) for cable data and protocol documentation. HeySpeaker is an independent community project unaffiliated with the listed brands.
